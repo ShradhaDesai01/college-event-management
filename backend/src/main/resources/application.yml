@@ -1,0 +1,25 @@
+server:
+  port: 8080
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/college_events}
+    username: ${SPRING_DATASOURCE_USERNAME:college_app}
+    password: ${SPRING_DATASOURCE_PASSWORD:college_app_password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    time-zone: UTC
+app:
+  jwt:
+    secret: ${JWT_SECRET:local-development-secret-change-this-1234567890}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  seed-demo: ${APP_SEED_DEMO:false}
+  admin-email: ${APP_ADMIN_EMAIL:admin@college.test}
+  admin-password: ${APP_ADMIN_PASSWORD:Admin@12345}
+  student-email: ${APP_STUDENT_EMAIL:student@college.test}
+  student-password: ${APP_STUDENT_PASSWORD:Student@12345}

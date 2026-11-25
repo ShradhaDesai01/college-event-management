@@ -1,0 +1,12 @@
+.env
+*.log
+.DS_Store
+.idea/
+.vscode/
+*.iml
+target/
+backend/target/
+node_modules/
+*.class
+*.jar
+coverage/
