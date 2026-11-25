@@ -11,6 +11,9 @@ pipeline {
     string(name: 'EC2_HOST', defaultValue: 'YOUR_EC2_PUBLIC_DNS', description: 'EC2 public DNS or IP')
     string(name: 'EC2_USER', defaultValue: 'ubuntu', description: 'ubuntu or ec2-user')
     booleanParam(name: 'PUBLISH_IMAGES', defaultValue: false, description: 'Push versioned images to Docker Hub')
+    booleanParam(name: 'DEPLOY_TO_EC2', defaultValue: false, description: 'Deploy application to AWS EC2'
+)
+  
   }
   stages {
     stage('1. Checkout') { steps { checkout scm } }
@@ -52,6 +55,12 @@ pipeline {
       }
     }
     stage('7. Deploy to EC2') {
+      when {
+        expression {
+            return params.DEPLOY_TO_EC2
+        }
+    }
+
       steps {
         sshagent(credentials: ['ec2-ssh-key']) {
           sh '''
@@ -65,6 +74,13 @@ pipeline {
       }
     }
     stage('8. Health check') {
+      when {
+        expression {
+            return params.DEPLOY_TO_EC2
+        }
+    }
+
+      
       steps {
         sshagent(credentials: ['ec2-ssh-key']) {
           sh '''
