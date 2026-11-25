@@ -11,6 +11,9 @@ spring:
 app:
   seed-demo: false
   admin-email: admin@college.test
+  admin-password: Admin@12345
+  student-email: student@college.test
+  student-password: Student@12345
   jwt:
     secret: test-secret-that-is-long-enough-for-hmac-sha256
     expiration-ms: 3600000
