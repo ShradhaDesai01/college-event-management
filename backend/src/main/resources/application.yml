@@ -23,5 +23,3 @@ app:
   admin-password: ${APP_ADMIN_PASSWORD:Admin@12345}
   student-email: ${APP_STUDENT_EMAIL:student@college.test}
   student-password: ${APP_STUDENT_PASSWORD:Student@12345}
-app:
-  admin-email: admin@college.edu

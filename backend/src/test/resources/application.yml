@@ -5,10 +5,13 @@ spring:
     username: sa
     password:
   jpa:
+
     hibernate:
       ddl-auto: create-drop
 app:
   seed-demo: false
+  admin-email: admin@college.test
   jwt:
     secret: test-secret-that-is-long-enough-for-hmac-sha256
     expiration-ms: 3600000
+
