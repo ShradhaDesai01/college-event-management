@@ -19,7 +19,7 @@ services:
     networks: [college-net]
 
   backend:
-    build: ./backend
+    image: shradhad01/college-events-backend:${IMAGE_TAG:-latest}
     container_name: college-events-api
     restart: unless-stopped
     environment:
@@ -39,11 +39,11 @@ services:
     networks: [college-net]
 
   frontend:
-    build: ./frontend
+    image: shradhad01/college-events-frontend:${IMAGE_TAG:-latest}
     container_name: college-events-web
     restart: unless-stopped
     ports:
-      - "8080:80"
+      - "8081:80"
     depends_on: [backend]
     networks: [college-net]
 
