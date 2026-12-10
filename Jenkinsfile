@@ -1,6 +1,6 @@
 pipeline {
   agent { label 'ubuntu' }
-  options { timestamps(); disableConcurrentBuilds() }
+  options { disableConcurrentBuilds() }
   environment {
     IMAGE_NAME = "college-event-management"
     APP_DIR = "/opt/college-event-management"
